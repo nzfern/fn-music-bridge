@@ -1,0 +1,25 @@
+services:
+  fn-music-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fn-music-bridge:local
+    container_name: fn-music-bridge
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      YINQIAO_API_LISTEN: 127.0.0.1:18090
+      YINQIAO_API_URL: http://127.0.0.1:18090/yinqiao/v1
+      YINQIAO_SERVICE_LISTEN: 0.0.0.0:14040
+      YINQIAO_UPSTREAM_UNIX_SOCKET: /var/run/trim_music.socket
+      YINQIAO_CREDENTIAL_FILE: /data/yinqiao-credentials.enc
+      YINQIAO_CREDENTIAL_KEY_FILE: /data/yinqiao-credentials.key
+      YINQIAO_SETTINGS_FILE: /data/yinqiao-settings.json
+      YINQIAO_ENABLE_SUBSONIC: ${YINQIAO_ENABLE_SUBSONIC:-true}
+      YINQIAO_ENABLE_SYNOLOGY: ${YINQIAO_ENABLE_SYNOLOGY:-true}
+      YINQIAO_ENABLE_JELLYFIN: ${YINQIAO_ENABLE_JELLYFIN:-true}
+      YINQIAO_ENABLE_AMPACHE: ${YINQIAO_ENABLE_AMPACHE:-true}
+    volumes:
+      - ./data:/data
+      - /var/run/trim_music.socket:/var/run/trim_music.socket
